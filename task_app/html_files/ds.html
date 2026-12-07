@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+
+   <h1>
+      Are you sure ?
+   </h1>
+   <h2>
+      tumi ki sotti sotti {{pawa_lagbe}} delete korte chao?
+   </h2>
+
+   <h3>
+      ekbar delete korle ar kintu {{pawa_lagbe}} ke  ar paba na 
+   </h3>
+
+   <form action="." method="post">
+      {% csrf_token %}
+      <button class="btn btn-danger">
+         delete
+      </button>
+      <a class="btn btn-primary" href="{% url 'student_dashboard' %}">
+         fire eso tumi
+      </a>
+   </form>
+{% endblock content %}
+   

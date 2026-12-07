@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+<form action="." method="post" enctype="multipart/form-data">
+   {% csrf_token %}
+   <input type="text" name="name" value="{{pawa_lagbe.name}}" placeholder="Enter name" >
+   <button class="btn btn-{{ki_color}}">
+      {{form_btn}}
+   </button>
+</form>
+<table class="table">
+   <thead>
+      <tr>
+         <th>
+            id
+         </th>
+         <th>
+            name
+         </th>
+         <th>
+            action
+         </th>
+      </tr>
+   </thead>
+
+   <tbody>
+      {% for i in shob %}
+        
+      <tr>
+         <td>
+            {{i.id}}
+         </td>
+         <td>
+            {{i.name}}
+         </td>
+         <td>
+            <a class="btn btn-info" href="{% url 'student_update' i.id %}">
+               update
+            </a>
+            <a class="btn btn-danger" href="{% url 'delete_student' i.id %}">
+               delete
+            </a>
+         </td>
+      </tr>
+      {% endfor %}
+   </tbody>
+</table>
+
+{% endblock content %}
+   
